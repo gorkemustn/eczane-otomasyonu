@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eczane Satış Sistemi</title>
+</head>
+<body>
+  <h1>Eczane Satış Sistemi</h1>
+
+  <!-- Formdaki bilgiler "Satın Al" butonuna basılınca sale.js içindeki satisYap() fonksiyonuna gider. -->
+  <label for="ad">Adınız:</label><br>
+  <input type="text" id="ad"><br><br>
+
+  <label for="soyad">Soyadınız:</label><br>
+  <input type="text" id="soyad"><br><br>
+
+  <label for="yas">Yaşınız:</label><br>
+  <input type="number" id="yas"><br><br>
+
+  <label for="ilacNo">İlaç No (1-5):</label><br>
+  <input type="number" id="ilacNo" min="1" max="5"><br><br>
+
+  <label for="adet">Kaç Kutu Alacaksınız?:</label><br>
+  <input type="number" id="adet" min="1"><br><br>
+
+  <input type="checkbox" id="recete">
+  <label for="recete">Reçetem var</label><br><br>
+
+  <button onclick="satisYap()">Satın Al</button>
+
+  <!-- Sonuçlar tarayıcının Console'unda (F12) görüntülenir. -->
+  <script src="medicine.js"></script>
+  <script src="patient.js"></script>
+  <script src="sale.js"></script>
+</body>
+</html>
