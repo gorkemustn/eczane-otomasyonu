@@ -1,23 +1,32 @@
-// Hasta objesi için class
-class Hasta {
-  constructor(ad, soyad, yas, receteVar) {
-    this.ad = ad;
-    this.soyad = soyad;
-    this.yas = yas;
-    this.receteVar = receteVar;
+class Patient {
+  constructor(firstName, lastName, age, hasPrescription) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.age = age;
+    this.hasPrescription = hasPrescription;
   }
 
-  tamAd() {
-    return `${this.ad} ${this.soyad}`;
+  fullName() {
+    return `${this.firstName} ${this.lastName}`;
   }
 
-  // İlaç satın alabilmek için 18 yaşından büyük olmak gerekir.
-  resitMi() {
-    return this.yas >= 18;
+  isAdult() {
+    return this.age >= 18;
   }
 }
 
-// Arrow fonksiyon (parametresiz)
-const hosGeldin = () => console.log("Eczane Otomasyon Sistemine Hoş Geldiniz.");
+const pharmacy = {
+  name: "Belek Eczanesi",
+  phone: "0242 555 12 34",
+  city: "Antalya",
+  contactInfo() {
+    return `${this.name} - ${this.city} - Tel: ${this.phone}`;
+  },
+};
 
-hosGeldin();
+const welcome = () => {
+  writeOutput("Eczane Otomasyon Sistemine Hoş Geldiniz.");
+  writeOutput(pharmacy.contactInfo());
+};
+
+welcome();

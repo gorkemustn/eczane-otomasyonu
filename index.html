@@ -8,28 +8,30 @@
 <body>
   <h1>Eczane Satış Sistemi</h1>
 
-  <!-- Formdaki bilgiler "Satın Al" butonuna basılınca sale.js içindeki satisYap() fonksiyonuna gider. -->
-  <label for="ad">Adınız:</label><br>
-  <input type="text" id="ad"><br><br>
+  <label for="firstName">Adınız:</label><br>
+  <input type="text" id="firstName"><br><br>
 
-  <label for="soyad">Soyadınız:</label><br>
-  <input type="text" id="soyad"><br><br>
+  <label for="lastName">Soyadınız:</label><br>
+  <input type="text" id="lastName"><br><br>
 
-  <label for="yas">Yaşınız:</label><br>
-  <input type="number" id="yas"><br><br>
+  <label for="age">Yaşınız:</label><br>
+  <input type="number" id="age"><br><br>
 
-  <label for="ilacNo">İlaç No (1-5):</label><br>
-  <input type="number" id="ilacNo" min="1" max="5"><br><br>
+  <label for="medicineNo">İlaç No (1-5):</label><br>
+  <input type="number" id="medicineNo" min="1" max="5"><br><br>
 
-  <label for="adet">Kaç Kutu Alacaksınız?:</label><br>
-  <input type="number" id="adet" min="1"><br><br>
+  <label for="quantity">Kaç Kutu Alacaksınız?:</label><br>
+  <input type="number" id="quantity" min="1"><br><br>
 
-  <input type="checkbox" id="recete">
-  <label for="recete">Reçetem var</label><br><br>
+  <input type="checkbox" id="hasPrescription">
+  <label for="hasPrescription">Reçetem var</label><br><br>
 
-  <button onclick="satisYap()">Satın Al</button>
+  <button onclick="sellMedicine()">Satın Al</button>
+  <button onclick="listSales()">Satışları Göster</button>
 
-  <!-- Sonuçlar tarayıcının Console'unda (F12) görüntülenir. -->
+  <h2>Sonuçlar</h2>
+  <pre id="output"></pre>
+
   <script src="medicine.js"></script>
   <script src="patient.js"></script>
   <script src="sale.js"></script>

@@ -1,58 +1,73 @@
-// Parametre alan ve değer döndüren klasik fonksiyon
-function araToplamHesapla(fiyat, adet) {
-  return fiyat * adet;
+function calculateSubtotal(price, quantity) {
+  return price * quantity;
 }
 
-// Arrow fonksiyon: tek satırda değer döndürür (return yazmaya gerek yok)
-const kdvHesapla = (tutar) => tutar * 0.1;
+const calculateTax = (amount) => amount * 0.1;
 
-// Varsayılan (default) parametre: indirim oranı verilmezse %5 kullanılır
-const indirimHesapla = (tutar, oran = 0.05) => tutar * oran;
+const calculateDiscount = (amount, rate = 0.05) => amount * rate;
 
-// Butona basıldığında çalışan ana fonksiyon
-function satisYap() {
-  const ad = document.getElementById("ad").value;
-  const soyad = document.getElementById("soyad").value;
-  const yas = Number(document.getElementById("yas").value);
-  const ilacNo = Number(document.getElementById("ilacNo").value);
-  const adet = Number(document.getElementById("adet").value);
-  const receteVar = document.getElementById("recete").checked;
+const sales = new Map();
+const patients = new Set();
 
-  const hasta = new Hasta(ad, soyad, yas, receteVar);
-  const ilac = ilacBul(ilacNo);
+function sellMedicine() {
+  const firstName = document.getElementById("firstName").value;
+  const lastName = document.getElementById("lastName").value;
+  const age = Number(document.getElementById("age").value);
+  const medicineNo = Number(document.getElementById("medicineNo").value);
+  const quantity = Number(document.getElementById("quantity").value);
+  const hasPrescription = document.getElementById("hasPrescription").checked;
 
-  console.log("=== SATIŞ DETAYLARI ===");
-  console.log("Hasta: " + hasta.tamAd());
+  const patient = new Patient(firstName, lastName, age, hasPrescription);
+  const medicine = findMedicine(medicineNo);
 
-  if (!hasta.resitMi()) {
-    console.log("Durum: Reddedildi (18 yaşından küçükler ilaç satın alamaz)");
+  writeOutput("=== SATIŞ DETAYLARI ===");
+  writeOutput("Hasta: " + patient.fullName());
+
+  if (!patient.isAdult()) {
+    writeOutput("Durum: Reddedildi (18 yaşından küçükler ilaç satın alamaz)");
     return;
   }
-  if (!ilac) {
-    console.log("Durum: Reddedildi (İlaç bulunamadı)");
+  if (!medicine) {
+    writeOutput("Durum: Reddedildi (İlaç bulunamadı)");
     return;
   }
-  if (ilac.receteli && !hasta.receteVar) {
-    console.log("Durum: Reddedildi (Bu ilaç reçeteli, reçete gerekli)");
+  if (medicine.prescriptionRequired && !patient.hasPrescription) {
+    writeOutput("Durum: Reddedildi (Bu ilaç reçeteli, reçete gerekli)");
     return;
   }
-  if (ilac.stok < adet) {
-    console.log("Durum: Reddedildi (Yeterli stok yok, stok: " + ilac.stok + ")");
+  if (medicine.stock < quantity) {
+    writeOutput("Durum: Reddedildi (Yeterli stok yok, stok: " + medicine.stock + ")");
     return;
   }
 
-  const araToplam = araToplamHesapla(ilac.fiyat, adet);
-  const kdv = kdvHesapla(araToplam);
-  const indirim = indirimHesapla(araToplam);
+  const subtotal = calculateSubtotal(medicine.price, quantity);
+  const tax = calculateTax(subtotal);
+  const discount = calculateDiscount(subtotal);
 
-  ilac.stok = ilac.stok - adet; // Satılan kutular stoktan düşülür
+  medicine.stock = medicine.stock - quantity;
+  const soldBoxes = sales.get(medicine.name) || 0;
+  sales.set(medicine.name, soldBoxes + quantity);
+  patients.add(patient.fullName());
 
-  console.log("İlaç: " + ilac.ad + " (" + ilac.kategori + ")");
-  console.log("Adet: " + adet + " kutu");
-  console.log("Durum: Onaylandı");
-  console.log("Ara Toplam: $" + araToplam);
-  console.log("KDV: $" + kdv);
-  console.log("İndirim: $" + indirim);
-  console.log("Genel Toplam: $" + (araToplam + kdv - indirim));
-  console.log("Kalan Stok: " + ilac.stok);
+  writeOutput("İlaç: " + medicine.name + " (" + medicine.category + ")");
+  writeOutput("Adet: " + quantity + " kutu");
+  writeOutput("Durum: Onaylandı");
+  writeOutput("Ara Toplam: $" + subtotal);
+  writeOutput("KDV: $" + tax);
+  writeOutput("İndirim: $" + discount);
+  writeOutput("Genel Toplam: $" + (subtotal + tax - discount));
+  writeOutput("Kalan Stok: " + medicine.stock);
+}
+
+function listSales() {
+  writeOutput("=== SATILAN İLAÇLAR ===");
+  if (sales.size === 0) {
+    writeOutput("Henüz satış yapılmadı.");
+    return;
+  }
+  sales.forEach((soldBoxes, medicineName) => {
+    writeOutput(medicineName + " -> " + soldBoxes + " kutu");
+  });
+  writeOutput("Satılan İlaç Çeşidi: " + sales.size);
+  writeOutput("Farklı Hasta Sayısı: " + patients.size);
 }

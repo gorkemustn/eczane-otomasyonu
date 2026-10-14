@@ -1,45 +1,43 @@
-// Obje Yönelimli Programlama: class ile bir "İlaç" kalıbı tanımlıyoruz.
-// Her yeni ilaç bu kalıptan (new Ilac(...)) üretilen bir objedir.
-class Ilac {
-  constructor(no, ad, kategori, fiyat, stok, receteli) {
+const writeOutput = (message) => {
+  console.log(message);
+  document.getElementById("output").textContent += message + "\n";
+};
+
+class Medicine {
+  constructor(no, name, category, price, stock, prescriptionRequired) {
     this.no = no;
-    this.ad = ad;
-    this.kategori = kategori;
-    this.fiyat = fiyat;
-    this.stok = stok;
-    this.receteli = receteli;
+    this.name = name;
+    this.category = category;
+    this.price = price;
+    this.stock = stock;
+    this.prescriptionRequired = prescriptionRequired;
   }
 
-  // Metot: objeye ait fonksiyon
-  bilgiGetir() {
-    const receteDurumu = this.receteli ? "Reçeteli" : "Reçetesiz";
-    return `İlaç ${this.no} - ${this.ad} (${this.kategori}) - ${receteDurumu} - Fiyat: $${this.fiyat} - Stok: ${this.stok}`;
+  getInfo() {
+    const prescriptionStatus = this.prescriptionRequired ? "Reçeteli" : "Reçetesiz";
+    return `İlaç ${this.no} - ${this.name} (${this.category}) - ${prescriptionStatus} - Fiyat: $${this.price} - Stok: ${this.stock}`;
   }
 }
 
-// İlaç objelerinden oluşan liste
-const ilaclar = [
-  new Ilac(1, "Parol", "Ağrı Kesici", 5, 50, false),
-  new Ilac(2, "Majezik", "Ağrı Kesici", 8, 30, false),
-  new Ilac(3, "Augmentin", "Antibiyotik", 15, 20, true),
-  new Ilac(4, "Ventolin", "Solunum", 12, 10, true),
-  new Ilac(5, "Supradyn", "Vitamin", 10, 40, false),
+const medicines = [
+  new Medicine(1, "Parol", "Ağrı Kesici", 5, 50, false),
+  new Medicine(2, "Majezik", "Ağrı Kesici", 8, 30, false),
+  new Medicine(3, "Augmentin", "Antibiyotik", 15, 20, true),
+  new Medicine(4, "Ventolin", "Solunum", 12, 10, true),
+  new Medicine(5, "Supradyn", "Vitamin", 10, 40, false),
 ];
 
-// Fonksiyon tanımlama
-function stoktakiIlaclariListele() {
-  console.log("--- STOKTAKİ İLAÇ LİSTESİ ---");
-  for (const ilac of ilaclar) {
-    if (ilac.stok > 0) {
-      console.log(ilac.bilgiGetir());
+function listMedicinesInStock() {
+  writeOutput("--- STOKTAKİ İLAÇ LİSTESİ ---");
+  for (const medicine of medicines) {
+    if (medicine.stock > 0) {
+      writeOutput(medicine.getInfo());
     }
   }
 }
 
-// Parametre alan ve değer döndüren fonksiyon
-function ilacBul(no) {
-  return ilaclar.find((ilac) => ilac.no === no); // Bulamazsa undefined döner
+function findMedicine(no) {
+  return medicines.find((medicine) => medicine.no === no); // Returns undefined if not found
 }
 
-// Fonksiyon çağırma
-stoktakiIlaclariListele();
+listMedicinesInStock();
